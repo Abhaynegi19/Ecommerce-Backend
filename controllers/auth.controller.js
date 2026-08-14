@@ -105,9 +105,49 @@ const logout = async(req,res) =>{
     }
 }
 
+//change Password
+const changePassword = async(req,res) =>{
+    try {
+        const {email,Username,password,newPassword} = req.body
+
+        const foundUser = await Users.findOne({
+            $or : [
+                {email},
+                {Username}
+            ]
+        })
+
+        
+        const verify = await bcrypt.compare(password,foundUser.password)
+        if(!verify){
+            throw new Error("Invalid Password")
+        }
+
+        if(!validator.isStrongPassword){
+            throw new Error("Enter a Strong New Password")
+        }
+        
+        const hashPassword = await bcrypt.hash(newPassword,10)
+        foundUser.password = hashPassword
+
+        await foundUser.save()
+
+        res.status(201).json({
+            success : true,
+            message : "Password Changed Successfully"
+        })
+    } catch (error) {
+        res.status(400).json({
+            success : false,
+            message : error.message
+        })
+    }
+}
+
 
 module.exports = {
     register,
     login,
-    logout
+    logout,
+    changePassword
 }
