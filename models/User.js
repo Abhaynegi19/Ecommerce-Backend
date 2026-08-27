@@ -9,7 +9,8 @@ const UserSchema = new mongoose.Schema(
 
         Username: {
             type: String,
-            required: true
+            required: true,
+            unique : true
         },
 
         email: {

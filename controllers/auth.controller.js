@@ -1,4 +1,3 @@
-const express = require("express")
 const { Users } = require("../models/User")
 const jwt = require("jsonwebtoken")
 const validator = require("validator")
